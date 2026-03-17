@@ -25,9 +25,15 @@ const CTASection = () => {
               Schedule a Consultation
               <ArrowRight className="ml-2" />
             </Button>
-            <Button variant="heroOutline" size="xl">
-              <MessageCircle className="mr-2" size={18} />
-              Chat with Us
+            <Button variant="heroOutline" size="xl" asChild>
+              <a
+                href="https://wa.me/2348037029435?text=Hello%2C%20I%27d%20like%20to%20learn%20more%20about%20your%20AI%20services."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="mr-2" size={18} />
+                Chat with Us
+              </a>
             </Button>
           </div>
 

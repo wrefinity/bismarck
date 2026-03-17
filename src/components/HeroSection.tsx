@@ -1,8 +1,12 @@
+import { useState } from "react";
 import { Button } from "../components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
 import heroBg from "../assets/hero-bg.jpg";
+import ARIADemoModal from "./aria/ARIADemoModal";
 
 const HeroSection = () => {
+  const [showDemo, setShowDemo] = useState(false);
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Background Image with Overlay */}
@@ -58,7 +62,7 @@ const HeroSection = () => {
               Start Your AI Journey
               <ArrowRight className="ml-2" />
             </Button>
-            <Button variant="heroOutline" size="xl">
+            <Button variant="heroOutline" size="xl" onClick={() => setShowDemo(true)}>
               <Play className="mr-2" size={18} />
               Watch Demo
             </Button>
@@ -88,6 +92,8 @@ const HeroSection = () => {
 
       {/* Bottom Gradient Fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+
+      {showDemo && <ARIADemoModal onClose={() => setShowDemo(false)} />}
     </section>
   );
 };
